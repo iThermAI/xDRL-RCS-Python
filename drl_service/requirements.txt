@@ -1,0 +1,4 @@
+stable-baselines3[extra]>=2.3.0
+gymnasium>=0.29.1,<1.0
+matplotlib
+numpy
