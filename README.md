@@ -72,16 +72,68 @@ The **XAI pipeline** in `xDRL-RCS-Python` consists of several structured steps t
 
 ## 🗂️ Repository Contents
 
-The root directory of this repository contains a **comprehensive Python notebook** that integrates all major components of the **DRL-based RAN slicing framework**.  
-This notebook includes:
+### DRL and xDRL Learning
 
-- **Full implementation of the DRL model**, covering environment setup, training, and evaluation.
-- **Explainability modules (XAI, SHAP, and XAI-PPO)** for feature attribution and model interpretation.
-- **Supporting utilities** for data preprocessing, KPI handling, and visualization.
-- **Package dependency specifications** required to reproduce and run the experiments.
-- **Brief inline documentation** describing each section of the workflow for easier understanding and reproducibility.
+The `drl_learning_service` and `xdrl_learning_service` directories contain two modular, end-to-end Python service frameworks designed for DRL and xDRL model development. These modules include:
 
-> The notebook serves as both an executable simulation environment and a detailed reference for studying DRL-based RAN slicing and explainable AI integration.
+- **Complete DRL/xDRL pipelines**  
+  Full implementations covering environment configuration, model training loops, evaluation routines, and experiment orchestration.
+
+- **Explainability & Interpretation Toolkit**  
+  Integrated XAI components - **SHAP**, **XAI**, and **XAI-PPO** - to provide feature attribution, policy interpretation, and insight into model decision-making.
+
+- **Utility & Helper Modules**  
+  Tools for dataset preprocessing, KPI extraction/management, logging, and visualization of training dynamics and learned policies.
+
+- **Reproducible Environment Setup**  
+  Clearly defined package and dependency specifications required to recreate the experimental environment.
+
+- **Inline Documentation & Workflow Guidance**  
+  Concise notes throughout the codebase outlining the logic, workflow stages, and function responsibilities to improve readability, onboarding, and reproducibility.
+
+### xDRL Inference
+
+The `xdrl_inference_service` directory contains a lightweight, production-oriented Python module for running inference with pretrained xDRL models. This component is designed to operate independently from the training pipeline while seamlessly consuming its outputs.
+
+After executing the xDRL learning service, a trained model is stored under the `trained_models` directory inside `xdrl_learning_service`. The inference module loads this pretrained model and performs:
+
+- **A continuous decision-making loop**, applying the learned policy to incoming data.
+- **A short-term adaptive learning phase** triggered approximately every 50 iterations, allowing the agent to refine its decisions based on recent observations.
+- **Final output generation**, produced after the quick adaptation phase stabilizes, enabling real-time or near-real-time decision support.
+
+This structure enables efficient deployment of xDRL models with minimal overhead while preserving adaptability during operation.
+
+## ▶️ Run Services
+
+Before running any service, ensure that all required Python dependencies are installed. Each service directory includes its own `requirements.txt`, so installation should be done per service:
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Once dependencies are installed, you can launch the **xDRL** or **DRL** learning services by simply executing:
+
+```bash
+python3 main.py
+```
+
+Each service will initialize its internal modules, load configurations, and begin the corresponding training or inference workflow.
+
+To run the inference service, first place the pretrained model directory (`trained_models`) - produced by the xDRL learning service - inside the `xdrl_inference_service` folder.
+
+The `main.py` file includes **three example scenario functions**, each demonstrating a different inference workflow. You may comment/uncomment these functions to experiment with the scenarios individually.
+
+To execute the inference module, use the same run command:
+
+```bash
+python3 main.py
+```
+
+The service will load the pretrained model, run the decision-making loop, and perform short-term adaptive learning during inference.
+
+> **Note:** All learning and inference modules involve computationally intensive operations, especially during training and short-term adaptation phases.  
+> For optimal performance, it is strongly recommended to run these services on a machine equipped with a **GPU** (preferably CUDA-enabled).
 
 ## 📊 Output Samples
 

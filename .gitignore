@@ -1,0 +1,11 @@
+*
+!*/
+__pycache__/
+trained_models/
+
+!.gitignore
+
+!*.md
+!*.py
+!*.txt
+!*.png
